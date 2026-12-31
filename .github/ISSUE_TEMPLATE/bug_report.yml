@@ -1,0 +1,90 @@
+name: "🐛 Signaler un bug"
+description: "Un problème avec hash : FPS, stats GPU/AMD, musique/paroles, Discord, OBS, VALORANT, installation…"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler un problème 🙏  
+        **Pour les FPS** : as-tu bien cliqué sur « Autoriser la lecture FPS » dans les Réglages, accepté la fenêtre Windows, puis **fermé et rouvert ta session Windows** (ou redémarré) ?
+
+  - type: textarea
+    id: what
+    attributes:
+      label: "Que s'est-il passé ?"
+      description: "Décris le problème, puis le comportement attendu."
+      placeholder: "Ex. : le compteur FPS reste sur « — » dans le jeu X, alors que les stats GPU s'affichent."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Module concerné"
+      options:
+        - "FPS / compteur en jeu"
+        - "Stats PC / GPU (NVIDIA / AMD / Intel)"
+        - "Musique / paroles / barre de progression"
+        - "Volume par application"
+        - "Discord (micro / sourdine / autorisation)"
+        - "OBS (scènes / live / enregistrement)"
+        - "Twitch"
+        - "VALORANT (rang / RR / match)"
+        - "Notes / Pomodoro / temps d'écran"
+        - "Installation / SmartScreen / antivirus"
+        - "Autre"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: "Carte graphique"
+      description: "Utile pour les problèmes de FPS et de stats GPU."
+      options:
+        - "NVIDIA"
+        - "AMD"
+        - "Intel"
+        - "Je ne sais pas"
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: "Version de Windows"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Autre / je ne sais pas"
+
+  - type: input
+    id: version
+    attributes:
+      label: "Version de hash"
+      description: "Affichée dans Réglages → Version (ou nom de l'installeur)."
+      placeholder: "1.0.0"
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Étapes pour reproduire"
+      placeholder: |
+        1. Ouvrir hash / le jeu…
+        2. Aller dans l'onglet…
+        3. Activer…
+        4. Le problème apparaît…
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Contexte, captures et messages"
+      description: "Nom du jeu, message d'erreur exact, capture d'écran, etc. Glisse tes images ici."
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: "Avant d'envoyer"
+      options:
+        - label: "J'ai cherché si une issue similaire existait déjà."
+          required: true
+        - label: "J'ai redémarré hash (et le PC pour un problème FPS après autorisation Windows)."
+          required: false
