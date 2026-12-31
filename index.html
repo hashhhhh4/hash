@@ -1,0 +1,486 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>hash · ton îlot intelligent en haut de l’écran Windows</title>
+  <meta name="description" content="hash : un îlot en haut de ton écran Windows avec musique et paroles, volume par application, stats PC, Discord micro et sourdine, OBS, Pomodoro, notes et un petit visage animé. Français et English." />
+  <meta property="og:title" content="hash · ton îlot intelligent sur Windows" />
+  <meta property="og:description" content="Musique, volume par appli, stats PC, Discord micro/sourdine, OBS, Pomodoro et un petit visage animé — dans une petite pilule discrète en haut de ton écran." />
+  <meta property="og:image" content="img/music.png?v=bw1" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="img/logo-hash-v2.png?v=bw1" />
+  <link rel="stylesheet" href="style.css?v=15" />
+</head>
+<body>
+
+  <!-- Barre de navigation -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="img/logo-hash-v2.png?v=bw1" alt="Logo hash" width="32" height="32" />
+        <span class="brand-name">hash</span>
+        <span class="ver-chip">v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">Démo</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#guides">Guides</a>
+        <a href="#apercu">Captures</a>
+        <a href="#installer">Installer</a>
+        <a href="#nouveautes">Nouveautés</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="seg-mini" id="site-lang-seg" title="Langue du site / Website language" style="display:flex"><button type="button" data-sl="fr" class="on">FR</button><button type="button" data-sl="en">EN</button></div>
+      <a class="btn btn-small" href="./hash_1.0.0_x64-setup.exe" download="hash_1.0.0_x64-setup.exe">Télécharger</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="aurora a1"></div>
+      <div class="aurora a2"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="pill-label"><span class="dot-live"></span> Application Windows · îlot en haut de l’écran</div>
+          <h1>Le bon réflexe,<br /><span class="grad">en haut de ton écran.</span></h1>
+          <p class="lead">
+            <strong>hash</strong> est une petite pilule discrète posée en haut de ton bureau. Elle s’ouvre d’un survol ou d’un clic pour te donner ta musique, le son de chaque appli, tes stats PC, ton micro Discord et bien plus — sans quitter ton jeu ou ta vidéo.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="./hash_1.0.0_x64-setup.exe" download="hash_1.0.0_x64-setup.exe">Télécharger pour Windows</a>
+            <a class="btn btn-ghost" href="#demo">Essayer la démo</a>
+          </div>
+          <div class="hero-tags">
+            <span>Windows 10 / 11</span><span>Français &amp; English</span><span>Léger</span><span>Gratuit</span>
+          </div>
+          <p class="muted-mini">Fichier d’installation ~2,5 Mo · Vérifie toujours que le téléchargement provient bien de ce site officiel ou de son dépôt GitHub.</p>
+        </div>
+
+        <!-- Démo interactive dans une maquette de bureau -->
+        <div id="demo" class="demo-wrap">
+          <div class="demo-top-controls">
+            <span class="demo-label">Démo interactive</span>
+            <div class="seg-mini" id="demo-open-seg">
+              <button data-openmode="hover" class="on">Au survol</button>
+              <button data-openmode="click">Au clic</button>
+            </div>
+          </div>
+          <div class="fake-desktop" id="fake-desktop">
+            <div class="fake-wallpaper"></div>
+
+            <!-- L'îlot simulé -->
+            <div class="sim-island" id="sim-island" data-open="0">
+              <span class="sim-dot" title="Ton rang : Étoile naissante"></span>
+              <div class="sim-compact" id="sim-compact">
+                <div class="sim-c-face" id="sim-face">••</div>
+                <span class="sim-time" id="sim-clock">11:30</span>
+                <span class="sim-badge" id="sim-dc-badge" title="Discord : micro actif (cliquer pour couper)"></span>
+              </div>
+              <div class="sim-open">
+                <div class="sim-topbar" id="sim-topbar">
+                  <button data-p="music" class="on" title="Musique">♪</button>
+                  <button data-p="sound" title="Son">🔊</button>
+                  <button data-p="pc" title="PC">⚙</button>
+                  <button data-p="time" title="Temps d'écran">⏳</button>
+                  <button data-p="notes" title="Notes">▦</button>
+                </div>
+                <div class="sim-body">
+                  <div class="sim-page active" data-sp="music">
+                    <div class="sim-music-row">
+                      <div class="sim-cover"></div>
+                      <div class="sim-meta">
+                        <b id="sim-title">Midnight City</b>
+                        <span id="sim-artist">M83</span>
+                        <small>Spotify · démo</small>
+                      </div>
+                      <div class="sim-ctrls">
+                        <button id="sim-prev">⏮</button>
+                        <button id="sim-play">❚❚</button>
+                        <button id="sim-next">⏭</button>
+                      </div>
+                    </div>
+                    <div class="sim-progress" id="sim-progress"><i id="sim-progress-fill" style="width:30%"></i></div>
+                    <div class="sim-lyric" id="sim-lyric">The night is young and so am I</div>
+                  </div>
+                  <div class="sim-page" data-sp="sound">
+                    <div class="sim-vrow master"><span>Volume général</span><input type="range" min="0" max="100" value="80" data-vol="master" /><b data-vlbl="master">80%</b></div>
+                    <div class="sim-vrow"><span>Spotify</span><input type="range" min="0" max="100" value="65" data-vol="app1" /><b data-vlbl="app1">65%</b></div>
+                    <div class="sim-vrow"><span>Discord</span><input type="range" min="0" max="100" value="90" data-vol="app2" /><b data-vlbl="app2">90%</b></div>
+                    <div class="sim-vrow"><span>Navigateur</span><input type="range" min="0" max="100" value="45" data-vol="app3" /><b data-vlbl="app3">45%</b></div>
+                  </div>
+                  <div class="sim-page" data-sp="pc">
+                    <div class="sim-tiles">
+                      <div class="sim-tile"><small>CPU</small><b id="sim-cpu">12 %</b><i><em style="width:12%" id="sim-cpu-bar"></em></i></div>
+                      <div class="sim-tile"><small>GPU</small><b>38 %</b><i><em style="width:38%"></em></i></div>
+                      <div class="sim-tile"><small>Temp. GPU</small><b>57 °C</b><i><em style="width:57%"></em></i></div>
+                      <div class="sim-tile"><small>RAM</small><b>10,4 / 32 Go</b><i><em style="width:33%"></em></i></div>
+                      <div class="sim-tile"><small>Ping</small><b>12 ms</b><i><em style="width:12%"></em></i></div>
+                      <div class="sim-tile screen"><small>ÉCRAN</small><b>1440×1080</b><small>165 Hz</small></div>
+                    </div>
+                  </div>
+                  <div class="sim-page" data-sp="time">
+                    <div class="sim-time-grid">
+                      <div><small class="dim">TEMPS AUJOURD’HUI</small><div class="sim-big-time">1 h 24</div><div class="dim sm">aujourd’hui</div></div>
+                      <div class="sim-apps-mini">
+                        <div>OpenCode <span><i style="width:80%"></i></span>40 min</div>
+                        <div>Discord <span><i style="width:60%"></i></span>30 min</div>
+                        <div>Brave <span><i style="width:32%"></i></span>15 min</div>
+                      </div>
+                    </div>
+                    <div class="sim-pomo">
+                      <span>POMODORO</span><b id="sim-pomo-time">25:00</b><button id="sim-pomo-btn">Lancer</button>
+                    </div>
+                  </div>
+                  <div class="sim-page" data-sp="notes">
+                    <input class="sim-note-in" id="sim-note-in" type="text" placeholder="Écris une note et appuie sur Entrée…" />
+                    <div class="sim-notes" id="sim-notes">
+                      <div>▢ <span>Réunion à 14h</span></div>
+                      <div>▢ <span>Penser à lancer le Pomodoro</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-bottom">
+            <div class="demo-acc-row"><span id="lbl-demo-accent">Couleur de l’îlot :</span><button class="acc-dot on" data-acc-rgb="244, 244, 245" style="background:#f4f4f5" title="Blanc"></button><button class="acc-dot" data-acc-rgb="212, 212, 216" style="background:#d4d4d8" title="Gris clair"></button><button class="acc-dot" data-acc-rgb="161, 161, 170" style="background:#a1a1aa" title="Gris"></button><button class="acc-dot" data-acc-rgb="113, 113, 122" style="background:#71717a" title="Gris foncé"></button><button class="acc-dot" data-acc-rgb="63, 63, 70" style="background:#3f3f46" title="Noir"></button><input type="color" class="color-in" id="sim-acc-color" value="#f4f4f5" title="Couleur personnalisée / Custom color" style="width:24px;height:20px;border:0;padding:0;background:none;cursor:pointer" /></div>
+            <div class="demo-opts">
+              <span>Visage :</span>
+              <button class="chip-sm on" data-face="chat">Chat</button>
+              <button class="chip-sm" data-face="classic">Classique</button>
+              <button class="chip-sm" data-face="robot">Robot</button>
+              <button class="chip-sm" data-face="cute">Mignon</button>
+            </div>
+            <button class="chip-sm red-chip" id="sim-toggle-mute" title="Simuler le micro Discord coupé">Simuler micro Discord coupé</button>
+          </div>
+          <p class="demo-note">Simulateur en navigateur (données d’exemple). Essaie le survol, les onglets, les sliders, le Pomodoro et les notes — et bouge ta souris pour réveiller le visage qui s’endort !</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONCTIONS -->
+    <section id="fonctions" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Fonctionnalités</span>
+          <h2>Tout au bout du curseur, sans alt-tab.</h2>
+          <p>Pensé pour Windows : chaque module s’allume ou s’éteint depuis les réglages, et réapparaît dans la barre d’icônes en haut de l’îlot.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card">
+            <div class="ic">♪</div>
+            <h3>Musique et paroles synchronisées</h3>
+            <p>Spotify, navigateurs, lecteurs : titre, pochette, lecture/pause, précédent/suivant et barre cliquable pour avancer dans le morceau. Les paroles s’affichent en rythme grâce à lrclib.</p>
+          </article>
+          <article class="card">
+            <div class="ic">🔊</div>
+            <h3>Volume général et par application</h3>
+            <p>Le vrai mixeur audio de Windows : baisse Spotify sans toucher à Discord, mets une appli en sourdine d’un clic, ou ajuste le volume général avec la molette sur la pilule fermée.</p>
+          </article>
+          <article class="card">
+            <div class="ic">⚙</div>
+            <h3>Stats PC en direct</h3>
+            <p>CPU, RAM, GPU, température NVIDIA, VRAM, ping (serveur au choix), résolution et Hz de ton écran, avec bascule de résolution étirée d’un clic ou d’un raccourci.</p>
+          </article>
+          <article class="card featured">
+            <div class="ic red">🎙</div>
+            <h3>Discord : micro et sourdine réels</h3>
+            <p>Coupe ou réactive ton micro avec <b>Ctrl + Alt + M</b> et la sourdine avec <b>Ctrl + Alt + D</b>, même en jeu. Une petite icône rouge sur la pilule te rappelle visuellement quand tu es muet.</p>
+            <a href="#guide-discord" class="card-link">Voir le guide Discord ↓</a>
+          </article>
+          <article class="card">
+            <div class="ic">🎬</div>
+            <h3>OBS en direct depuis l’îlot</h3>
+            <p>Connecté au serveur WebSocket d’OBS sur ton PC : change de scène au clic, coupe ton micro, et <b>démarre ou arrête ton live ou ton enregistrement</b> — même via raccourci global.</p>
+          </article>
+          <article class="card">
+            <div class="ic">⏳</div>
+            <h3>Pomodoro et Mode focus</h3>
+            <p>Lance une session de 15, 25 ou 50 min : hash se réduit automatiquement en un petit trait discret pendant ton travail, puis te rappelle de faire une pause avec un carillon doux.</p>
+          </article>
+          <article class="card">
+            <div class="ic">▦</div>
+            <h3>Notes, calendrier et rappels</h3>
+            <p>Calendrier du mois intégré, notes épinglables, export en un clic en fichier <code>.md</code>. Les heures et dates dans le texte (« demain 20h », « vendredi ») créent de vrais rappels.</p>
+          </article>
+          <article class="card">
+            <div class="ic">☺</div>
+            <h3>Un visage animé à ta façon</h3>
+            <p>Quatre styles (Classique, Chat, Robot, Mignon), il respire, cligne des yeux et s’endort au bout du délai choisi. Il se réveille dès que ta souris bouge.</p>
+          </article>
+          <article class="card">
+            <div class="ic">⚡</div>
+            <h3>Façonné à ta main</h3>
+            <p>Glisser-déposer libre de l’îlot à la position de ton choix, thèmes sombre/clair, couleur d’accentuation personnalisée, 8 raccourcis modifiables, et <b>français ou anglais automatique</b>.</p>
+          </article>
+          <article class="card featured" id="card-valorant">
+            <div class="ic red"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#f4f4f5" aria-label="Logo VALORANT"><path d="M23.792 2.152a.252.252 0 0 0-.098.083c-3.384 4.23-6.769 8.46-10.15 12.69-.107.093-.025.288.119.265 2.439.003 4.877 0 7.316.001a.66.66 0 0 0 .552-.25c.774-.967 1.55-1.934 2.324-2.903a.72.72 0 0 0 .144-.49c-.002-3.077 0-6.153-.003-9.23.016-.11-.1-.206-.204-.167zM.077 2.166c-.077.038-.074.132-.076.205.002 3.074.001 6.15.001 9.225a.679.679 0 0 0 .158.463l7.64 9.55c.12.152.308.25.505.247 2.455 0 4.91.003 7.365 0 .142.02.222-.174.116-.265C10.661 15.176 5.526 8.766.4 2.35c-.08-.094-.174-.272-.322-.184z"/></svg></div>
+            <h3>VALORANT</h3>
+            <p>Ton rang, tes RR, le dernier match et tes victoires / défaites du jour, sans ouvrir le jeu. Tes stats Riot arrivent directement dans l’îlot hash, actualisées automatiquement toutes les 3 minutes.</p>
+            <a href="#guide-valorant" class="card-link">Connecter VALORANT à hash ↓</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APERÇU / CAPTURES -->
+    <section id="apercu" class="section alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Captures réelles</span>
+          <h2>Voici hash en vrai, sur Windows.</h2>
+          <p>Ces captures ont été prises directement sur l’application compilée. Clique sur une image pour l’agrandir.</p>
+        </div>
+<div class="gallery">
+          <figure class="shot-card" data-full="img/music.png?v=bw1">
+            <img src="img/music.png?v=bw1" alt="Onglet Musique de hash" loading="lazy" />
+            <figcaption><b>Musique</b><span>Contrôles et progression</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full="img/pc.png?v=bw1">
+            <img src="img/pc.png?v=bw1" alt="Onglet PC de hash" loading="lazy" />
+            <figcaption><b>Stats PC</b><span>CPU, GPU, RAM, ping et écran</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full="img/time.png?v=bw1">
+            <img src="img/time.png?v=bw1" alt="Temps d'écran et Pomodoro" loading="lazy" />
+            <figcaption><b>Temps d’écran &amp; Pomodoro</b><span>Semaine, applis et minuteur focus</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full="img/notes.png?v=bw1">
+            <img src="img/notes.png?v=bw1" alt="Notes et calendrier" loading="lazy" />
+            <figcaption><b>Notes &amp; calendrier</b><span>Rappels intelligents et export</span></figcaption>
+          </figure>
+          <figure class="shot-card small-shot" data-full="img/closed.png?v=bw1">
+            <img src="img/closed.png?v=bw1" alt="Pilule fermée avec visage et micro" loading="lazy" />
+            <figcaption><b>Pilule fermée</b><span>Visage animé, heure et badge micro</span></figcaption>
+          </figure>
+          <figure class="shot-card" data-full="img/settings_en.png?v=bw1">
+            <img src="img/settings_en.png?v=bw1" alt="Réglages en anglais" loading="lazy" />
+            <figcaption><b>Réglages (EN)</b><span>Disponible en français et en anglais</span></figcaption>
+          </figure>
+          <figure class="shot-card valo-feature-card" data-full="img/valo.png?v=bw1">
+            <img src="img/valo.png?v=bw1" alt="Exemple réel de l'onglet VALORANT de hash avec rang et matchs" loading="lazy" />
+            <figcaption>
+              <b>Onglet VALORANT · Exemple réel sur hash</b>
+              <ul class="valo-list">
+                <li>Ton rang, ton pseudo et ta jauge de RR avec l'icône officielle.</li>
+                <li>Ton dernier match classé : score, agent, map, K/D/A, HS %, ACS et variation de RR.</li>
+                <li>Ton bilan victoires / défaites du jour en classé et ton meilleur rang.</li>
+                <li>Données réelles via HenrikDev, mises à jour toutes les 3 min. Clique pour agrandir.</li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDES D'UTILISATION -->
+    <section id="guides" class="section">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Explications détaillées</span>
+          <h2>Brancher tes applications en quelques minutes.</h2>
+          <p>Les réglages de <b>hash</b> s’ouvrent depuis la <b>roue dentée</b> en haut à droite de l’îlot. Toutes les modifications sont enregistrées automatiquement.</p>
+        </div>
+
+        <div class="guide-box featured-guide" id="guide-discord">
+          <div class="guide-head">
+            <h3>Discord — micro et sourdine réels (boutons, badge rouge et raccourcis en jeu)</h3>
+            <span class="badge-ok">Fonctionnel</span>
+          </div>
+          <p class="guide-intro"><b>hash</b> parle directement à l’application Discord de ton PC (canal local IPC), avec le jeton d’autorisation officiel de ton propre compte. Discord bureau doit être <b>ouvert</b>.</p>
+          <ol class="steps">
+            <li><b>Crée ton Application ID (gratuit, 1 minute)</b> : va sur <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">discord.com/developers/applications</a> → bouton <b>New Application</b> → donne un nom (ex. <code>hash</code>) → sur la page <b>General Information</b>, clique sur <b>Copy</b> à côté de l’<b>Application ID</b> (un long numéro).</li>
+            <li><b>Autorise l’adresse de redirection</b> : sur ton application, va dans <b>OAuth2</b> (menu de gauche), section <b>Redirects</b> → <b>Add</b> → tape exactement <code>http://localhost</code> → clique sur <b>Save Changes</b> (si la barre flottante s’affiche).</li>
+            <li><b>Copie le Client Secret (sur ton PC uniquement)</b> : toujours sur la page <b>OAuth2</b>, remonte à <b>Client information</b> → clique sur <b>Show</b> ou <b>Copy</b> à côté de <b>Client Secret</b>. Ce n’est pas ton mot de passe Discord : c’est la clé de ta petite application locale. Dans <b>hash</b>, colle-le dans <b>Réglages → Connexions → Discord → Client Secret</b> puis appuie sur <b>Entrée</b> (il est enregistré uniquement dans tes fichiers locaux).</li>
+            <li><b>Renseigne l’Application ID</b> : colle-le dans le champ au-dessus (même page) et appuie sur <b>Entrée</b>. Allume aussi l’interrupteur <b>Activer Discord</b> pour que l’icône Discord apparaisse en haut de l’îlot.</li>
+            <li><b>Autorise une fois pour toutes</b> : ouvre l’onglet Discord de l’îlot (6ᵉ icône en haut) et clique sur <b>Autoriser l’accès micro Discord</b>. Une fenêtre officielle apparaît <b>dans Discord</b> : clique sur <b>Autoriser</b>. C’est terminé !</li>
+          </ol>
+          <div class="callout good">
+            <b>Résultat après cette autorisation unique :</b> <code>Ctrl + Alt + M</code> coupe/réactive le micro, <code>Ctrl + Alt + D</code> gère la sourdine (même en plein écran). Le jeton se renouvelle tout seul. Et l’icône rouge sur la pilule fermée te prévient visuellement dès que ton micro est coupé — tu peux même cliquer dessus pour réactiver ton micro.
+          </div>
+        </div>
+
+        <div class="guides-2col">
+          <div class="guide-box">
+            <h3>OBS — scènes, micro, Live et Enregistrement</h3>
+            <ol class="steps">
+              <li>Lance OBS, puis ouvre <b>Outils → Paramètres du serveur WebSocket</b>.</li>
+              <li>Coche <b>Activer le serveur WebSocket</b>. Note le port (par défaut <code>4455</code>) et copie le <b>Mot de passe du serveur</b>.</li>
+              <li>Dans <b>hash</b> : active le module OBS dans <b>Réglages → Modules</b> (ou l’interrupteur OBS dans Connexions), colle le mot de passe et appuie sur <b>Entrée</b>.</li>
+            </ol>
+            <p class="muted-small">Sur l’onglet OBS de l’îlot : boutons <b>Démarrer / Arrêter le live</b>, <b>Démarrer / Arrêter l’enregistrement</b>, changement de scène au clic et micro muet. Raccourcis par défaut : <code>Ctrl + Alt + O</code> (live) et <code>Ctrl + Alt + P</code> (enregistrement), modifiables dans Réglages → Raccourcis.</p>
+          </div>
+          <div class="guide-box">
+            <h3>Twitch — followers et statut live (optionnel)</h3>
+            <ol class="steps">
+              <li>Crée une application gratuite sur <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener">dev.twitch.tv/console</a> (URL de redirection OAuth : <code>http://localhost</code>).</li>
+              <li>Copie son <b>Client ID</b> et colle-le dans <b>hash → Réglages → Connexions → Twitch</b> (appuie sur Entrée).</li>
+              <li>Clique sur <b>Se connecter</b> (ou sur l’onglet Twitch → Connecter Twitch) : une page <code>twitch.tv/activate</code> s’ouvre.</li>
+              <li>Tape le code affiché dans l’îlot puis <b>Autoriser</b>. Les followers et le nombre de spectateurs s’affichent alors et peuvent apparaître dans la barre fermée.</li>
+            </ol>
+            <p class="muted-small">Activation officielle Twitch par code d’activation : ton mot de passe Twitch n’est jamais demandé à hash.</p>
+          </div>
+          <div class="guide-box">
+            <h3>Personnaliser et déplacer ton îlot</h3>
+            <ul class="bullet-list">
+              <li><b>Déplacer où tu veux</b> : active <b>Position libre (glisser à la souris)</b> dans Général, attrape l’îlot et dépose-le à l’endroit voulu. Le bouton <b>Recentrer en haut</b> annule à tout moment.</li>
+              <li><b>Pilule fermée avec vidéo / musique</b> : dans Apparence → Petit visage, choisis entre <b>Visage seul</b> (ni titre ni vidéo dans la barre fermée), <b>Musique</b>, ou <b>Musique + visage</b>.</li>
+              <li><b>Langue</b> : Réglages → Général → <b>Langue / Language</b> : Auto (suit la langue de Windows), Français ou English.</li>
+              <li><b>Temps d’écran — jamais absent :</b> dans Réglages, choisis l’option <code>Jamais</code> pour « Compté comme absent après » afin que ton temps ne s’arrête plus même quand ta souris ne bouge pas.</li>
+              <li><b>Mode épuré</b> : l’îlot fermé s’estompe après 10 s à 5 min sans contact et revient au passage de la souris.</li>
+              <li><b>Raccourcis actifs dès le départ</b> : <code>Ctrl+Alt+F</code> focus, <code>Ctrl+Alt+N</code> note rapide, <code>Ctrl+Alt+R</code> recharger, <code>Ctrl+Alt+S</code> est désactivé par défaut (bouton Étirer pour la résolution). Tous les raccourcis restent modifiables dans <b>Réglages → Raccourcis</b>.</li>
+            </ul>
+          </div>
+          <div class="guide-box honest-box">
+            <h3>Transparence : ce qui marche déjà et ce qui dépend de toi</h3>
+            <ul class="bullet-list">
+              <li><b>Prêt à l’emploi sans configuration :</b> Musique &amp; paroles, Son par appli, Stats PC, Temps d’écran, Notes &amp; rappels, Pomodoro, Visage, Réglages, Raccourcis, Langue FR/EN, Menu clic droit.</li>
+              <li><b>Nécessite une liaison gratuite :</b> Discord, OBS, Twitch et VALORANT (grâce à ta propre clé API HenrikDev gratuite et ton Riot ID). Aucun mot de passe de jeu n’est demandé à hash.</li>
+              <li><b>Non branché dans cette version :</b> clips NVIDIA automatiques et mise à jour logicielle automatique. Ces interrupteurs sont présents mais n’envoient pas de fausses données.</li>
+            </ul>
+          </div>
+          <div class="guide-box featured-guide" id="guide-valorant">
+            <div class="guide-head">
+              <h3>Guide VALORANT : rang, RR et derniers matchs dans hash</h3>
+              <span class="badge-ok">Clé gratuite · aucun mot de passe Riot demandé</span>
+            </div>
+            <ol class="steps">
+              <li>Ouvre le dashboard officiel sur https://api.henrikdev.xyz/dashboard/ (ou bouton Dashboard dans Réglages de hash), clique sur API Keys puis Generate New API Key, choisis le jeu Valorant et le niveau Standard gratuit 30 req/min (sans revue manuelle), puis clique sur Generate Key. Si la création demande une vérification, leur serveur Discord officiel est indiqué en bas de la page du dashboard.</li>
+              <li>Dans hash : ouvre Réglages, rubrique Connexions puis Valorant. Colle ton Riot ID au format Pseudo#TAG et appuie sur Entrée, puis colle ta clé API dans le champ prévu et appuie sur Entrée (elle est conservée uniquement sur ton PC).</li>
+              <li>Active le module Valorant si ce n’est pas fait : une icône diamant apparaît dans la barre du haut de l’îlot. Clique dessus pour voir ton rang (ex. Diamant 1), ta barre de RR, ton dernier match (agent, map, K/D/A, ACS) et ton bilan victoires / défaites du jour.</li>
+            </ol>
+            <p class="muted-small">Bon à savoir : HenrikDev est une API communautaire non affiliée à Riot Games. Les limites de requêtes de ton plan gratuit peuvent allonger un rafraîchissement ; hash affiche toujours un message clair si la clé ou le Riot ID est incorrect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALLER -->
+    <section id="installer" class="section alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Installation</span>
+          <h2>Installé en trente secondes.</h2>
+          <p>Un installateur classique pour Windows 10 et Windows 11, en mode utilisateur (pas besoin de droits administrateur).</p>
+        </div>
+        <div class="install-grid">
+          <div class="step-card">
+            <span class="num">1</span>
+            <h3>Télécharge l’installateur</h3>
+            <p>Clique sur le bouton ci-dessous pour récupérer <code>hash_1.0.0_x64-setup.exe</code> (environ 2,5 Mo).</p>
+            <a class="btn full" href="./hash_1.0.0_x64-setup.exe" download="hash_1.0.0_x64-setup.exe">Télécharger hash (Windows)</a>
+            <small class="muted-mini">Version 1.0.0 · Installation utilisateur · Démarrage avec Windows en option</small>
+          </div>
+          <div class="step-card">
+            <span class="num">2</span>
+            <h3>Lance l’installateur</h3>
+            <p>Double-clique sur le fichier téléchargé. Si Windows affiche l’écran bleu <b>« Windows a protégé votre PC »</b> (SmartScreen), c’est parce que l’application n’est pas signée avec un certificat commercial payant.</p>
+            <p class="muted-small">Clique simplement sur <b>« Informations complémentaires »</b> puis <b>« Exécuter quand même »</b>, ou scanne le fichier avec ton antivirus si tu préfères vérifier.</p>
+          </div>
+          <div class="step-card">
+            <span class="num">3</span>
+            <h3>C’est prêt</h3>
+            <p><b>hash</b> apparaît en haut de ton écran sous forme de petite pilule, et son visage prend place dans la <b>zone de notification</b> (près de l’horloge, en bas à droite).</p>
+            <p class="muted-small">Pour l’ouvrir au démarrage : Réglages → Général → active <b>Lancer avec Windows</b>. Pour le quitter : clic droit sur l’îlot → Quitter, ou menu de l’icône dans la zone de notification.</p>
+          </div>
+        </div>
+        <div class="light-strip">
+          <div><b>Local et privé</b><span>Tes notes, réglages et statistiques de temps d’écran restent enregistrés sur ton PC, dans le dossier de données utilisateur.</span></div>
+          <div><b>Sans publicité ni pistage</b><span>Aucun bandeau pub, aucun compte obligatoire. Seuls les services que tu connectes toi-même (paroles lrclib, Discord, OBS, Twitch) communiquent en ligne.</span></div>
+          <div><b>Désinstallation propre</b><span>Depuis les paramètres Windows « Applications installées », comme n’importe quel programme. Pense à retirer le lancement automatique si besoin.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+        <section class="section alt" id="nouveautes">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Journal des mises à jour</span>
+          <h2>Nouveautés récentes</h2>
+          <p>Les dernières fonctions ajoutées et les correctifs intégrés dans les dernières versions de hash.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card featured">
+            <div class="ic">🎮</div>
+            <h3>Mode Jeu auto anti-lag</h3>
+            <p>Détecte le passage en plein écran pendant tes jeux : l’îlot s’efface et les relevés système (CPU, GPU, VRAM, ping) s’arrêtent complètement pendant toute la partie, puis reprennent au retour sur le Bureau. Activable ou désactivable dans les réglages.</p>
+          </article>
+          <article class="card featured">
+            <div class="ic">🎯</div>
+            <h3>VALORANT en vrai et Discord simplifié</h3>
+            <p>L’onglet VALORANT affiche ton vrai rang, ta jauge de RR, le gain de RR du dernier match classé, le HS % et ton bilan du jour via ta clé HenrikDev Standard. Pour Discord, les identifiants s’enregistrent automatiquement au clic et les erreurs exactes sont expliquées au lieu d’un simple Pas connecté.</p>
+          </article>
+          <article class="card">
+            <div class="ic">✦</div>
+            <h3>Confort, légèreté et moins de surprises</h3>
+            <p>Nouvelle option Jamais pour l’absence au temps d’écran, raccourci de résolution étirée désactivé par défaut, zéro relevé GPU quand l’onglet PC est fermé, reconnexions suspendues quand les modules Discord ou OBS sont éteints, et captures propres sur le site.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section id="faq" class="section">
+      <div class="wrap narrow">
+        <div class="sec-head">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Les réponses à ce que tu te demandes.</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Sur quelles versions de Windows fonctionne hash ?</summary>
+            <p>Windows 10 et Windows 11 (64 bits). Il utilise le composant WebView2 déjà présent sur Windows (installé automatiquement par l’installateur si jamais il manquait).</p>
+          </details>
+          <details>
+            <summary>Pourquoi mon micro Discord n’était-il pas réglable tout de suite ?</summary>
+            <p>Depuis une mise à jour de Discord, le simple canal local sans authentification refuse de modifier le micro (erreur « Not authenticated »). C’est pourquoi hash demande une fois une autorisation officielle (fenêtre « Autoriser » dans Discord) pour récupérer un jeton de sécurité et le renouveler automatiquement. Suis les 5 étapes de la section <a href="#guide-discord">Guide Discord</a>.</p>
+          </details>
+          <details>
+            <summary>Puis-je utiliser Discord dans le navigateur web au lieu de l’application ?</summary>
+            <p>Non pour le contrôle du micro : le canal local IPC est créé uniquement par l’application Discord installée sous Windows. Pour la musique, par contre, un onglet YouTube ou Spotify web dans ton navigateur est parfaitement détecté.</p>
+          </details>
+          <details>
+            <summary>Comment voir seulement le visage dans la petite barre, sans le titre de mes vidéos ?</summary>
+            <p>Ouvre Réglages → Apparence → Petit visage, et choisis <b>Visage seul</b> dans « Barre fermée pendant une musique ou une vidéo ». Le titre de tes vidéos YouTube ou séries n’apparaîtra plus lorsque l’îlot est fermé, tout en restant accessible en cliquant dessus.</p>
+          </details>
+          <details>
+            <summary>Certains raccourcis comme Ctrl + Alt + S changent ma résolution : est-ce normal ?</summary>
+            <p>Oui : le réglage de résolution étirée (utile pour certains jeux) est prévu sur <code>Ctrl + Alt + S</code>, comme sur les îlots de ce type, et il revient à la normale en rappuyant. Si tu ne veux pas de ce raccourci, va dans <b>Réglages → Raccourcis</b>, clique sur le bouton de ce raccourci puis appuie sur <b>Retour arrière</b> (Backspace) pour le désactiver. Tous les raccourcis y sont modifiables.</p>
+          </details>
+          <details>
+            <summary>hash ralentit-il mon PC ou mes jeux ?</summary>
+            <p>hash dort en veille discrète : lorsque tu fermes la carte, les interfaces cachées ne sont pas rendues. Le suivi du temps d’écran et le sondage micro fonctionnent à très faible fréquence (quelques secondes), et l’option « Masquer en plein écran » cache l’îlot lorsque tu joues en plein écran.</p>
+          </details>
+          <details>
+            <summary>Comment mettre à jour hash vers une version plus récente ?</summary>
+            <p>Il suffit de télécharger et lancer le nouvel installateur par-dessus l’ancien : tes réglages, notes et autorisations conservés dans ton dossier utilisateur sont conservés. Sur ce site, le bouton de téléchargement doit toujours pointer vers le dernier installateur publié.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <div class="brand">
+        <img src="img/logo-hash-v2.png?v=bw1" alt="hash" width="28" height="28" />
+        <span class="brand-name">hash</span>
+      </div>
+      <p>Un îlot personnel pour Windows, écrit en Rust et Tauri. Version 1.0.0.</p>
+      <a href="#top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox pour les captures -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="Fermer">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Précédent">‹</button>
+    <img id="lb-img" src="" alt="Capture agrandie" />
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Suivant">›</button>
+  </div>
+
+  <script src="script.js?v=11"></script>
+</body>
+</html>
+
