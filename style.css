@@ -316,3 +316,21 @@ h1 { font-size: clamp(36px, 4.6vw, 58px); font-weight: 800; letter-spacing: -0.0
 .card .ic { filter: grayscale(1) brightness(1.7) contrast(0.9); }
 .sim-topbar button { filter: grayscale(1) brightness(1.8); }
 .sim-topbar button.on { filter: grayscale(1) brightness(2.2); }
+
+/* ---------- perf / légèreté (chiffres réels) ---------- */
+.perf-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.perf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+.perf-card {
+  background: linear-gradient(165deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+  border: 1px solid var(--border); border-radius: 20px; padding: 26px 22px 22px;
+  display: flex; flex-direction: column; gap: 8px; min-height: 190px;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.perf-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.32); }
+.perf-num { font-size: clamp(34px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.perf-num.perf-word { letter-spacing: -0.02em; }
+.perf-lbl { font-size: 15px; font-weight: 650; color: var(--text); }
+.perf-note { font-size: 12.5px; line-height: 1.45; color: var(--dim); margin-top: auto; }
+.perf-foot { margin: 20px 2px 0; font-size: 12px; color: var(--faint); line-height: 1.5; }
+@media (max-width: 900px) { .perf-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .perf-grid { grid-template-columns: 1fr; } .perf-card { min-height: 0; } }
