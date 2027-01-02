@@ -12,12 +12,12 @@
 <p align="center">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%2F%2011-111111?style=for-the-badge&logo=windows&logoColor=white" />
   <img alt="Rust + Tauri 2" src="https://img.shields.io/badge/Rust-Tauri%202-2a2a2e?style=for-the-badge&logo=rust&logoColor=white" />
-  <img alt="Version 1.2.4" src="https://img.shields.io/badge/version-1.2.4-3f3f46?style=for-the-badge" />
+  <img alt="Version 1.2.5" src="https://img.shields.io/badge/version-1.2.5-3f3f46?style=for-the-badge" />
   <img alt="FR & EN" src="https://img.shields.io/badge/Fran%C3%A7ais%20%26%20English-52525b?style=for-the-badge" />
 </p>
 
 <p align="center">
-  <a href="https://hashhhhh4.github.io/hash/hash_1.2.4_x64-setup.exe"><b>⬇️ Télécharger pour Windows</b></a>
+  <a href="https://hashhhhh4.github.io/hash/hash_1.2.5_x64-setup.exe"><b>⬇️ Télécharger pour Windows</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://hashhhhh4.github.io/hash/"><b>🌐 Site &amp; démo interactive</b></a>
 </p>
@@ -58,7 +58,7 @@
 
 ## 🚀 Installation
 
-1. **Télécharge** l’installeur : [hash_1.2.4_x64-setup.exe](https://hashhhhh4.github.io/hash/hash_1.2.4_x64-setup.exe) (ou le bouton du [site](https://hashhhhh4.github.io/hash/)).
+1. **Télécharge** l’installeur : [hash_1.2.5_x64-setup.exe](https://hashhhhh4.github.io/hash/hash_1.2.5_x64-setup.exe) (ou le bouton du [site](https://hashhhhh4.github.io/hash/)).
 2. **Double-clique** : installation par utilisateur, **sans droits administrateur**.
 3. La pilule apparaît en haut de l’écran, avec l’icône `hash` près de l’horloge. C’est prêt.
 
@@ -129,7 +129,7 @@ Le backend est en Rust/Tauri 2 (`src-tauri/src/` : `media.rs` SMTC, `stats.rs` C
 
 **hash** is a discreet Dynamic Island–style pill at the top of your Windows screen: music & synced lyrics, live PC stats (CPU, **NVIDIA + AMD/Intel** GPU via Windows counters, RAM, VRAM, ping), screen-time & Pomodoro, notes & reminders, an animated face, deep customization, Game Auto anti-lag mode, an 8-tier cosmic rank system with update-proof progression, plus Discord / OBS / Twitch / VALORANT integrations.
 
-- **Install:** download [`hash_1.2.4_x64-setup.exe`](https://hashhhhh4.github.io/hash/hash_1.2.4_x64-setup.exe) and run it (per-user, no admin). SmartScreen → *More info → Run anyway*.
+- **Install:** download [`hash_1.2.5_x64-setup.exe`](https://hashhhhh4.github.io/hash/hash_1.2.5_x64-setup.exe) and run it (per-user, no admin). SmartScreen → *More info → Run anyway*.
 - **Website & live demo:** <https://hashhhhh4.github.io/hash/>
 - **Hotkeys:** `Ctrl+Alt+F` Focus · `+N` Quick note · `+M` Discord mic · `+D` Deafen · `+O/P` OBS stream/record · `+R` Reload.
 - **Privacy:** everything stays local in `%APPDATA%\app.hash.notch\` — no telemetry.
